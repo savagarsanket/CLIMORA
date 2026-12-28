@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLIMORA | Weather Intelligence</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">CLIMORA<span>.</span></div>
+        <p class="sidebar-label">WORKSPACE</p>
+        <a class="nav active" href="#overview">◆ &nbsp; Overview</a>
+        <a class="nav" href="#forecast">☼ &nbsp; Forecast</a>
+        <a class="nav" href="#analytics">▥ &nbsp; Analytics</a>
+        <a class="nav" href="#intelligence">✧ &nbsp; ML Intelligence</a>
+        <div class="sidebar-bottom">WEATHER • DATA • INTELLIGENCE</div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">WEATHER INTELLIGENCE PLATFORM</p>
+                <h1>Dashboard</h1>
+            </div>
+            <div class="search-box">
+                <input id="cityInput" type="text" placeholder="Search any city...">
+                <button id="searchBtn">Search</button>
+            </div>
+        </header>
+
+        <section id="overview">
+            <div class="welcome">
+                <div>
+                    <p class="eyebrow">LIVE WEATHER OVERVIEW</p>
+                    <h2 id="locationName">Vadodara, India</h2>
+                    <p id="weatherDescription">Connecting to live weather...</p>
+                </div>
+                <div class="temperature" id="temperature">--°</div>
+            </div>
+
+            <div class="weather-grid">
+                <div class="metric">
+                    <span>FEELS LIKE</span>
+                    <h2 id="feelsLike">--°C</h2>
+                </div>
+                <div class="metric">
+                    <span>HUMIDITY</span>
+                    <h2 id="humidity">--%</h2>
+                </div>
+                <div class="metric">
+                    <span>WIND SPEED</span>
+                    <h2 id="wind">-- km/h</h2>
+                </div>
+                <div class="metric">
+                    <span>PRESSURE</span>
+                    <h2 id="pressure">-- hPa</h2>
+                </div>
+            </div>
+        </section>
+
+        <section id="forecast" class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">UPCOMING CONDITIONS</p>
+                    <h2>7-Day Forecast</h2>
+                </div>
+            </div>
+            <div id="forecastGrid" class="forecast-grid">
+                <p>Loading forecast...</p>
+            </div>
+        </section>
+
+        <section id="analytics" class="panel">
+            <p class="eyebrow">HISTORICAL WEATHER DATA</p>
+            <h2>Weather Analytics</h2>
+            <p class="muted">Historical temperature analysis will appear here.</p>
+            <div class="chart-container">
+                <canvas id="temperatureChart"></canvas>
+            </div>
+        </section>
+
+        <section id="intelligence" class="panel">
+            <p class="eyebrow">RANDOM FOREST REGRESSION</p>
+            <h2>ML Intelligence</h2>
+            <p class="muted">
+                Experimental temperature estimation using historical Vadodara weather data.
+            </p>
+
+            <div class="ml-status">
+                <span class="status-dot"></span>
+                Historical ML model — Connected
+            </div>
+
+            <h3>Model Performance</h3>
+            <div class="weather-grid ml-metrics">
+                <div class="metric">
+                    <span>MEAN ABSOLUTE ERROR</span>
+                    <h2 id="maeValue">--</h2>
+                    <small>°C</small>
+                </div>
+                <div class="metric">
+                    <span>ROOT MEAN SQUARED ERROR</span>
+                    <h2 id="rmseValue">--</h2>
+                    <small>°C</small>
+                </div>
+                <div class="metric">
+                    <span>R-SQUARED</span>
+                    <h2 id="r2Value">--</h2>
+                    <small>Model fit score</small>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Feature Importance</h3>
+                <p class="muted">
+                    Variables ranked by their contribution to the Random Forest model.
+                </p>
+                <div class="chart-container">
+                    <canvas id="importanceChart"></canvas>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Actual vs Estimated Temperature</h3>
+                <p class="muted">
+                    Comparison of actual historical temperatures with model estimates.
+                </p>
+                <div class="chart-container">
+                    <canvas id="predictionChart"></canvas>
+                </div>
+            </div>
+
+            <p class="muted ml-note">
+                Important: This is an experimental historical estimation model.
+                It uses observed weather variables from the same hour to estimate
+                that hour's temperature. It is not a future weather forecasting
+                model. Results are based on the available Vadodara dataset.
+            </p>
+        </section>
+
+        <footer>CLIMORA © 2026 · Powered by Open-Meteo</footer>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
